@@ -146,9 +146,9 @@ var SLIDES = [
   { src: 'images/ranch-bath-before.jpg', alt: 'Before: the bathroom', note: 'Before: a dark bathroom with stained tile.' },
   { src: 'images/after-shower.jpg', alt: 'After: the shower', note: 'Vertical stacked subway tile and reeded shower glass. Basic materials, with an eye-catching detail.' },
   { src: 'images/ranch-flex.jpg', alt: 'After: the flex room', note: 'A bright flex room that works as an office or den, with doors out to the backyard.' },
-  { src: 'images/ranch-back-entry.jpg', alt: 'After: the back entry at dusk', note: 'Sconces, a stepping-stone path and landscape lights make the back of the house as welcoming as the front.' },
-  { src: 'images/after-backyard.jpg', alt: 'After: the backyard', note: 'Gravel paths and lit plantings turn the yard into another room.' },
-  { src: 'images/ranch-firepit.jpg', alt: 'After: the fire pit', note: 'A simple fire pit circle gives buyers a reason to picture themselves outside.' }
+  { group: 'outdoor', groupTitle: 'Outdoor', src: 'images/ranch-back-entry.jpg', alt: 'After: the back entry at dusk', note: 'Sconces, a stepping-stone path and landscape lights make the back of the house as welcoming as the front.' },
+  { group: 'outdoor', src: 'images/after-backyard.jpg', alt: 'After: the backyard', note: 'Gravel paths and lit plantings turn the yard into another room.' },
+  { group: 'outdoor', src: 'images/ranch-firepit.jpg', alt: 'After: the fire pit', note: 'A simple fire pit circle gives buyers a reason to picture themselves outside.' }
 ];
 var gal=document.getElementById('gallery-grid'), i=0, lb=document.getElementById('lightbox');
 SLIDES.forEach(function(s,k){
@@ -159,6 +159,8 @@ SLIDES.forEach(function(s,k){
   var card=document.createElement('div'); card.style.cssText='display:flex;flex-direction:column;gap:10px';
   var p=document.createElement('p'); p.style.cssText='margin:0;font-size:15px;line-height:1.5;color:#333333'; p.textContent=s.note;
   card.appendChild(btn); card.appendChild(p); gal.appendChild(card);
+  if(s.group&&(k===0||SLIDES[k-1].group!==s.group)){card.id=s.group;card.style.scrollMarginTop='120px';
+    var h=document.createElement('h3');h.className='d';h.textContent=s.groupTitle;h.style.cssText='grid-column:1/-1;margin:24px 0 0;font-size:30px;font-weight:600';h.id=s.group;card.removeAttribute('id');h.style.scrollMarginTop='110px';gal.insertBefore(h,card);}
 });
 function show(){var s=SLIDES[i];document.getElementById('lb-img').src=s.src;document.getElementById('lb-img').alt=s.alt;
  document.getElementById('lb-cap').textContent=s.alt+' \u00b7 '+(i+1)+' of '+SLIDES.length;document.getElementById('lb-note').textContent=s.note;}
@@ -168,6 +170,7 @@ document.getElementById('lb-next').onclick=function(){i=(i+1)%SLIDES.length;show
 document.getElementById('lb-prev').onclick=function(){i=(i-1+SLIDES.length)%SLIDES.length;show()};
 document.getElementById('lb-close').onclick=close_;
 document.querySelector('[data-open]').onclick=function(){open_(0)};
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)setTimeout(function(){t.scrollIntoView()},50);}
 document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')document.getElementById('lb-next').click();if(e.key==='ArrowLeft')document.getElementById('lb-prev').click();});
 </script>
 </body>
