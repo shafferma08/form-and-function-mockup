@@ -23,8 +23,8 @@ html{scroll-behavior:smooth}
  #about > div:first-child{position:static !important;max-width:300px;margin:0 auto}
  footer p{text-align:left !important}
  h1 span{font-size:0.7em !important}
- .proj-hero{padding:0 !important}
- .proj-hero > img{height:320px !important}
+ .hero-extra{display:none !important}
+ .hero-row{grid-template-columns:1fr !important}
 }
 </style>
 </head>
@@ -50,8 +50,7 @@ html{scroll-behavior:smooth}
 </header>
 
 <section class="proj-hero" style="background: #FCFBF4">
-<img src="images/bath-after-vanity.jpg" alt="Finished bathroom with floating vanity, large mirror and globe lights" style="width: 100%; height: min(64vh, 640px); min-height: 300px; object-fit: cover; object-position: 50% 30%; display: block">
-<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-direction: column; gap: 14px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 0; display: flex; flex-direction: column; gap: 14px">
 <a href="index.html#projects" style="color: #1E341F; font-size: 14px; text-decoration: none">&larr; All projects</a>
 <p style="margin: 0; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #1E341F; font-weight: 700">Bathroom Project &middot; St. Petersburg</p>
 <div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
@@ -61,6 +60,10 @@ html{scroll-behavior:smooth}
 <button type="button" data-open="0" style="align-self: flex-start; background: #1E341F; color: #FCFBF4; border: 0; padding: 17px 28px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>Play slideshow</button>
 </div>
 </div>
+<div class="hero-row" style="padding: 26px 0 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+<img src="images/bath-after-wide.jpg" alt="Finished bathroom with floating vanity and reeded glass" class="" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 16px">
+<img src="images/bath-after-glass.jpg" alt="Reeded glass shower panel and towel warmer" class="hero-extra" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 16px">
+<img src="images/bath-after-shower.jpg" alt="Green tiled shower with lit niches" class="hero-extra" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 16px">
 </div>
 </section>
 
