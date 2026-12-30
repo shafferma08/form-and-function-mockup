@@ -12,6 +12,13 @@ body{margin:0;background:#FCFBF4}
 a{color:#1E341F}a:hover{color:#2E4D30}
 .d{font-family:'Fraunces',Georgia,serif}
 html{scroll-behavior:smooth}
+.focus-item{position:relative;padding:18px 16px 18px 46px;border-top:1px solid rgba(252,251,244,.22);cursor:pointer;transition:background .15s}
+.focus-item:hover,.focus-item.on{background:rgba(252,251,244,.1)}
+.focus-item:focus-visible{outline:2px solid #FCFBF4;outline-offset:-2px}
+.focus-dot{position:absolute;left:16px;top:27px;width:12px;height:12px;border-radius:50%;border:2px solid #FCFBF4;box-sizing:border-box}
+.focus-item.on .focus-dot{background:#FCFBF4}
+.focus-inline{display:none}
+@media (max-width:860px){.focus-photo{display:none}.focus-hint{display:none}.focus-inline{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:12px}.focus-item{cursor:default}.focus-item.on,.focus-item:hover{background:none}.focus-item .focus-dot{background:#FCFBF4}}
 @media (max-width:700px){
  h1{font-size:40px !important}
  h2{font-size:32px !important}
@@ -75,21 +82,22 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section style="background: #1E341F; color: #FCFBF4">
-<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 380px; max-width: 480px">
-<img src="images/ranch-shelves.jpg" alt="Lit floating shelves with subway tile to the ceiling" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 220px 220px 0 0">
+<section id="focus" style="background: #1E341F; color: #FCFBF4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div class="focus-photo" style="flex: 1 1 380px; max-width: 500px; position: sticky; top: 100px">
+<img id="focus-img" src="images/focus-ranch-lighting.jpg" alt="Dim but effective exterior lighting and landscape lighting" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 16px; transition: opacity .2s">
 </div>
-<div style="flex: 1.3 1 460px; display: flex; flex-direction: column; gap: 20px">
+<div style="flex: 1.3 1 460px; display: flex; flex-direction: column; gap: 12px">
 <h2 class="d" style="margin: 0; font-size: 52px; line-height: 1.05; font-weight: 600">Where we focused</h2>
+<p class="focus-hint" style="margin: 0 0 8px; font-size: 15px; color: #C9D6C7">Hover over or tap a detail to see it.</p>
 <ul style="margin: 0; padding: 0; list-style: none; font-size: 20px; line-height: 1.5; border-bottom: 1px solid rgba(252,251,244,0.22)">
-<li style="padding: 18px 0 18px 34px; border-top: 1px solid rgba(252,251,244,0.22); position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #FCFBF4"></span>Dim but effective exterior lighting and landscape lighting</li>
-<li style="padding: 18px 0 18px 34px; border-top: 1px solid rgba(252,251,244,0.22); position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #FCFBF4"></span>Custom lighting above and below kitchen cabinets and floating shelves with additional trim work to conceal</li>
-<li style="padding: 18px 0 18px 34px; border-top: 1px solid rgba(252,251,244,0.22); position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #FCFBF4"></span>Subway tile backsplash all the way to the ceiling around the window and behind the custom floating shelves</li>
-<li style="padding: 18px 0 18px 34px; border-top: 1px solid rgba(252,251,244,0.22); position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #FCFBF4"></span>Reeded shower glass</li>
-<li style="padding: 18px 0 18px 34px; border-top: 1px solid rgba(252,251,244,0.22); position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #FCFBF4"></span>Vertical stacked subway tile</li>
-<li style="padding: 18px 0 18px 34px; border-top: 1px solid rgba(252,251,244,0.22); position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #FCFBF4"></span>Larger cabinet hardware</li>
-<li style="padding: 18px 0 18px 34px; border-top: 1px solid rgba(252,251,244,0.22); position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 27px; width: 12px; height: 12px; border-radius: 50%; background: #FCFBF4"></span>Shaker style doors</li>
+<li class="focus-item on" tabindex="0" role="button" aria-pressed="true" data-img="images/focus-ranch-lighting.jpg" data-alt="Dim but effective exterior lighting and landscape lighting"><span class="focus-dot" aria-hidden="true"></span><span class="focus-text">Dim but effective exterior lighting and landscape lighting</span><img class="focus-inline" src="images/focus-ranch-lighting.jpg" alt="" loading="lazy"></li>
+<li class="focus-item" tabindex="0" role="button" aria-pressed="false" data-img="images/focus-ranch-cabinet-light.jpg" data-alt="Custom lighting above and below kitchen cabinets and floating shelves with additional trim work to conceal"><span class="focus-dot" aria-hidden="true"></span><span class="focus-text">Custom lighting above and below kitchen cabinets and floating shelves with additional trim work to conceal</span><img class="focus-inline" src="images/focus-ranch-cabinet-light.jpg" alt="" loading="lazy"></li>
+<li class="focus-item" tabindex="0" role="button" aria-pressed="false" data-img="images/focus-ranch-tile.jpg" data-alt="Subway tile backsplash all the way to the ceiling around the window and behind the custom floating shelves"><span class="focus-dot" aria-hidden="true"></span><span class="focus-text">Subway tile backsplash all the way to the ceiling around the window and behind the custom floating shelves</span><img class="focus-inline" src="images/focus-ranch-tile.jpg" alt="" loading="lazy"></li>
+<li class="focus-item" tabindex="0" role="button" aria-pressed="false" data-img="images/focus-ranch-reeded.jpg" data-alt="Reeded shower glass"><span class="focus-dot" aria-hidden="true"></span><span class="focus-text">Reeded shower glass</span><img class="focus-inline" src="images/focus-ranch-reeded.jpg" alt="" loading="lazy"></li>
+<li class="focus-item" tabindex="0" role="button" aria-pressed="false" data-img="images/focus-ranch-vertical-tile.jpg" data-alt="Vertical stacked subway tile"><span class="focus-dot" aria-hidden="true"></span><span class="focus-text">Vertical stacked subway tile</span><img class="focus-inline" src="images/focus-ranch-vertical-tile.jpg" alt="" loading="lazy"></li>
+<li class="focus-item" tabindex="0" role="button" aria-pressed="false" data-img="images/focus-ranch-hardware.jpg" data-alt="Larger cabinet hardware"><span class="focus-dot" aria-hidden="true"></span><span class="focus-text">Larger cabinet hardware</span><img class="focus-inline" src="images/focus-ranch-hardware.jpg" alt="" loading="lazy"></li>
+<li class="focus-item" tabindex="0" role="button" aria-pressed="false" data-img="images/focus-ranch-shaker.jpg" data-alt="Shaker style doors"><span class="focus-dot" aria-hidden="true"></span><span class="focus-text">Shaker style doors</span><img class="focus-inline" src="images/focus-ranch-shaker.jpg" alt="" loading="lazy"></li>
 </ul>
 </div>
 </div>
@@ -175,6 +183,13 @@ document.getElementById('lb-close').onclick=close_;
 document.querySelector('[data-open]').onclick=function(){open_(0)};
 if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)setTimeout(function(){t.scrollIntoView()},50);}
 document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')document.getElementById('lb-next').click();if(e.key==='ArrowLeft')document.getElementById('lb-prev').click();});
+</script>
+<script>
+(function(){var img=document.getElementById('focus-img');var items=document.querySelectorAll('.focus-item');
+function pick(li){items.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});li.classList.add('on');li.setAttribute('aria-pressed','true');
+ if(img.getAttribute('src')!==li.dataset.img){img.style.opacity=0;setTimeout(function(){img.src=li.dataset.img;img.alt=li.dataset.alt;img.style.opacity=1},150);}}
+items.forEach(function(li){li.addEventListener('mouseenter',function(){pick(li)});li.addEventListener('focus',function(){pick(li)});li.addEventListener('click',function(){pick(li)});
+ li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(li)}})});})();
 </script>
 </body>
 </html>
